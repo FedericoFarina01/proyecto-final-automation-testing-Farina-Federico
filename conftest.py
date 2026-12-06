@@ -19,6 +19,16 @@ def driver():
     browser.quit()
 
 
+@pytest.fixture
+def base_url():
+    return "https://reqres.in/api"
+
+
+@pytest.fixture
+def headers():
+    return {"x-api-key": "pub_5bca5ffc8772df976fcf8970168a1ad219ad499c472afbba2f27085fa4b4ef7d"}
+
+
 @pytest.hookimpl(hookwrapper=True)
 def pytest_runtest_makereport(item, call):
     outcome = yield
