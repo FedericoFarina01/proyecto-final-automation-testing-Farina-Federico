@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# Artefactos generados por los tests
+reports/
+logs/
+*.log
+
+# Herramientas locales / instrucciones
+.atl/
+PLAN-TP.md
+CONSIGNA.MD
+.DS_Store
+.idea/
+.vscode/
