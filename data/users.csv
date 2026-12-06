@@ -1,0 +1,4 @@
+usuario,password,login_valido
+standard_user,secret_sauce,true
+admin,1234,false
+jose,123,false
