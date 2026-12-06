@@ -1,7 +1,9 @@
+import base64
 import pathlib
 from datetime import datetime
 
 import pytest
+import pytest_html
 from selenium import webdriver
 
 
@@ -34,16 +36,19 @@ def pytest_runtest_makereport(item, call):
     outcome = yield
     report = outcome.get_result()
 
-    if report.when != "call" or not report.failed:
-        return
+    if report.when == "call" and report.failed:
+        driver = item.funcargs.get("driver")
 
-    browser = item.funcargs.get("driver")
-    if browser is None:
-        return
+        # Solo capturar screenshot si el test tiene driver
+        if driver is not None:
+            carpeta = pathlib.Path("reports/screenshots")
+            carpeta.mkdir(parents=True, exist_ok=True)
+            timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+            archivo = carpeta / f"{item.name}_{timestamp}.png"
 
-    screenshots_dir = pathlib.Path(__file__).resolve().parent / "reports" / "screenshots"
-    screenshots_dir.mkdir(parents=True, exist_ok=True)
+            driver.save_screenshot(str(archivo))
 
-    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-    filename = screenshots_dir / f"{item.name}_{timestamp}.png"
-    browser.save_screenshot(str(filename))
+            imagen = base64.b64encode(archivo.read_bytes()).decode("utf-8")
+            report.extras = [
+                pytest_html.extras.png(imagen, name="Screenshot")
+            ]
